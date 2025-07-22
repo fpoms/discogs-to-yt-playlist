@@ -1,4 +1,4 @@
-import { Grid, Image, Stack, Text, Title } from '@mantine/core';
+import { Grid, Image, Stack, Title } from '@mantine/core';
 import faitDetroit from '../assets/fait_detroit.jpg'; // Tell webpack this JS file uses this image
 
 export default function Home() {

@@ -3,71 +3,26 @@ import './App.css';
 // All packages except `@mantine/hooks` require styles imports
 import '@mantine/core/styles.css';
 
-import * as _ from 'lodash';
 import { Link, Route, Routes } from 'react-router-dom';
 import { AppShell, Button, Container, Group, Image, MantineProvider, Stack } from '@mantine/core';
-import { useDisclosure, useFavicon, useViewportSize } from '@mantine/hooks';
+import { useFavicon, useViewportSize } from '@mantine/hooks';
 import favicon from './assets/faited_favicon.png';
 import logo from './assets/faited_logo_gray.png'; // Tell webpack this JS file uses this image
 
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Home from './pages/Home';
-import Theme from './theme';
-import useDiscogsFetch from './useDiscogsFetch';
-
-type ReleaseArtist = {
-  name: string;
-};
-
-type ReleaseBasicInformation = {
-  artists: ReleaseArtist[];
-  cover_image: string;
-  formats: object[];
-  genres: string[];
-  id: number;
-  labels: object[];
-  master_id: number;
-  master_url: string | undefined;
-  resource_url: string | undefined;
-  styles: string[];
-  thumb: string;
-  title: string;
-  year: number;
-};
-
-type Release = {
-  basic_information: ReleaseBasicInformation;
-  date_added: string;
-  id: number;
-  instance_id: number;
-  rating: 0;
-};
-
-type VideoEntry = {
-  uri: string;
-  title: string;
-};
-
-type MasterReleaseResponse = {
-  videos?: VideoEntry[];
-};
-
-type ReleasesResponse = {
-  pagination: object;
-  releases: Release[];
-};
-
-const RELEASES_PER_PAGE = 50;
+import Theme from './Theme';
 
 function App() {
   useFavicon(favicon); // Replace with your favicon path
 
-  const [mobileOpened, { toggle: toggleMobile }] = useDisclosure(false);
-  const [desktopOpened, { toggle: toggleDesktop }] = useDisclosure(false);
+  //const [mobileOpened, { toggle: toggleMobile }] = useDisclosure(false);
+  //const [desktopOpened, { toggle: toggleDesktop }] = useDisclosure(false);
   const { width: viewportWidth } = useViewportSize();
   const headerIdealWidth = 1200;
-  const headerPadding = Math.max((viewportWidth - headerIdealWidth) / 2, 30);
+  const headerPadding = Math.max((viewportWidth - headerIdealWidth) / 2, 20);
+  const appShellPadding = viewportWidth > 600 ? 30 : 12;
 
   return (
     <MantineProvider defaultColorScheme="dark" theme={Theme()}>
@@ -76,17 +31,12 @@ function App() {
         navbar={{
           width: 300,
           breakpoint: 'sm',
-          collapsed: { mobile: !mobileOpened, desktop: !desktopOpened },
+          collapsed: { mobile: true, desktop: true },
         }}
-        padding="15px"
+        padding={appShellPadding}
       >
-        <AppShell.Header
-          className="fs-appshell-header"
-          margin-lef
-          pl={headerPadding}
-          pr={headerPadding}
-        >
-          <Group justify="space-between" style={{ height: '100%' }}>
+        <AppShell.Header className="fs-appshell-header" margin-lef px={headerPadding}>
+          <Group justify="space-between" style={{ height: '100%' }} wrap="nowrap">
             <Link to="/" style={{ textDecoration: 'none', color: '#DEE2E6' }}>
               <Group h="100%" gap={'xs'} className="faited-logo">
                 <Image h={35} src={logo} />
@@ -96,7 +46,7 @@ function App() {
                 </Stack>
               </Group>
             </Link>
-            <Group gap="xs">
+            <Group gap="xs" wrap="nowrap">
               <Link to="/contact">
                 <Button variant="subtle">Contact</Button>
               </Link>
@@ -107,7 +57,11 @@ function App() {
           </Group>
         </AppShell.Header>
         <AppShell.Main>
-          <Container fluid style={{ '--container-size': 'calc(90rem * var(--mantine-scale))' }}>
+          <Container
+            fluid
+            style={{ '--container-size': 'calc(90rem * var(--mantine-scale))' }}
+            px="xs"
+          >
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/contact" element={<Contact />} />

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:server": "node --enable-source-maps server.js",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -14,14 +15,15 @@
     "@mantine/core": "^7.13.4",
     "@mantine/form": "^8.2.1",
     "@mantine/hooks": "^7.13.4",
-    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
     "limiter": "^2.1.0",
     "lodash": "^4.17.21",
-    "nodemailer": "^7.0.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "nodemailer": "^7.0.5",
+    "dotenv": "^17.2.0",
     "@eslint/js": "^9.13.0",
     "@ianvs/prettier-plugin-sort-imports": "^4.3.1",
     "@types/lodash": "^4.17.12",

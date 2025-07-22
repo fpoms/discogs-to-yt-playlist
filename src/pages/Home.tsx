@@ -1,26 +1,6 @@
-import {
-  Box,
-  Button,
-  Divider,
-  Grid,
-  Image,
-  Paper,
-  Stack,
-  Table,
-  TableData,
-  Text,
-  Title,
-} from '@mantine/core';
+import { Button, Divider, Grid, Image, Paper, Stack, Table, Text, Title } from '@mantine/core';
 import quadraTall from '../assets/quadra_tall.jpg'; // Tell webpack this JS file uses this image
 import quadraWide from '../assets/quadra_wide.jpg'; // Tell webpack this JS file uses this image
-
-const quadraStats: Array<[string, string]> = [
-  ['Sensitivity', 'Text'],
-  ['Frequency Response', 'Text'],
-  ['Dimensions', 'text'],
-  ['Weight', 'Text'],
-  ['Price', 'text'],
-];
 
 export default function Home() {
   return (
@@ -39,7 +19,7 @@ export default function Home() {
       <Divider></Divider>
       <Grid>
         <Grid.Col span={{ base: 12, sm: 6, lg: 6 }}>
-          <Paper shadow="md" p="xl" withBorder>
+          <Paper shadow="md" p="md" withBorder>
             <Text
               size="xl"
               variant="gradient"
@@ -66,16 +46,9 @@ export default function Home() {
                 joining their horn paths earlier than possible with stand-alone subs. The horn also
                 extends along the outer face in the "cathedral" configuration to achieve sub 30hz
                 extension. A unique thermal dissipation system, inspired by high temperature
-                electronics cooling, manages heat to ensure high outputs levels over long periods.
+                electronics cooling, manages heat to ensure high output levels over long periods.
               </p>
-              {/* <Table variant="vertical" withTableBorder>
-                  {quadraStats.map((o) => (
-                    <Table.Tr>
-                      <Table.Th>{o[0]}</Table.Th>
-                      <Table.Td>{o[1]}</Table.Td>
-                    </Table.Tr>
-                  ))}
-                </Table> */}
+
               <p>
                 <Text fw={700} c="bright" span>
                   Frequency response (-3db): {''}

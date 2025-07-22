@@ -45,7 +45,10 @@
 
 .fs-appshell-header {
   & button {
-    @media (max-width: em(512px)) {
+    @media (max-width: em(400px)) {
+      padding-inline: 4px;
+    }
+    @media (min-width: em(512px)) {
       padding-inline: var(--button-padding-x-xs);
     }
     @media (min-width: em(750px)) {

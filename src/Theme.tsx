@@ -1,4 +1,4 @@
-import { Container, createTheme, getSize } from '@mantine/core';
+import { createTheme } from '@mantine/core';
 
 export default function Theme() {
   return createTheme({

@@ -1,4 +1,4 @@
-import { nodemailer } from 'nodemailer';
+import { FormEvent } from 'react';
 import {
   Button,
   Checkbox,
@@ -13,26 +13,54 @@ import {
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
 
-export default function Contact() {
-  const transporter = nodemailer.createTransport({
-    service: 'Gmail',
-    auth: {
-      user: process.env.EMAIL,
-      pass: process.env.EMAIL_PASSWORD,
-    },
-  });
+type FormValues = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  quadra_inquiry: string;
+};
 
-  const form = useForm({
+export default function Contact() {
+  const form = useForm<FormValues>({
     mode: 'uncontrolled',
     initialValues: {
+      name: '',
       email: '',
-      termsOfService: false,
+      subject: '',
+      message: '',
+      quadra_inquiry: '',
     },
 
     validate: {
       email: (value) => (/^\S+@\S+$/.test(value) ? null : 'Invalid email'),
     },
   });
+
+  const handleSubmit = async (values: FormValues, event: FormEvent | undefined) => {
+    if (event) event.preventDefault();
+    console.log('Sending....');
+    const formData = new FormData();
+
+    for (const key in values) {
+      formData.append(key, values[key as keyof FormValues]);
+    }
+    formData.append('access_key', 'f02bcad7-044b-4991-9d03-5fa239588cd5');
+
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: formData,
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      console.log('Form Submitted Successfully');
+      form.setValues(form.getInitialValues());
+    } else {
+      console.log('Error', data);
+    }
+  };
 
   return (
     <Grid className="contact-page" grow>
@@ -50,7 +78,7 @@ export default function Contact() {
         <Divider my="lg" />
       </Grid.Col>
       <Grid.Col span={{ base: 12, sm: 6 }}>
-        <form onSubmit={form.onSubmit((values) => console.log(values))}>
+        <form onSubmit={form.onSubmit(handleSubmit)}>
           <TextInput
             withAsterisk
             label="Name"
@@ -93,6 +121,8 @@ export default function Contact() {
           <Group justify="flex-end" mt="sm">
             <Button type="submit">Submit</Button>
           </Group>
+
+          <Checkbox name="botcheck" hidden={true} style={{ display: 'none' }} />
         </form>
       </Grid.Col>
     </Grid>
