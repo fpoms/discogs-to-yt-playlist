@@ -1,5 +1,6 @@
-import { FormEvent } from 'react';
+import { FormEvent, useState } from 'react';
 import {
+  Alert,
   Button,
   Checkbox,
   Divider,
@@ -18,10 +19,13 @@ type FormValues = {
   email: string;
   subject: string;
   message: string;
-  quadra_inquiry: string;
+  quadraInquiry: string;
 };
 
+type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error';
+
 export default function Contact() {
+  const [status, setStatus] = useState<SubmitStatus>('idle');
   const form = useForm<FormValues>({
     mode: 'uncontrolled',
     initialValues: {
@@ -29,17 +33,20 @@ export default function Contact() {
       email: '',
       subject: '',
       message: '',
-      quadra_inquiry: '',
+      quadraInquiry: '',
     },
 
     validate: {
       email: (value) => (/^\S+@\S+$/.test(value) ? null : 'Invalid email'),
+      name: (value) => (value.length > 0 ? null : 'No name provided'),
+      subject: (value) => (value.length > 0 ? null : 'No subject line'),
+      message: (value) => (value.length > 0 ? null : 'No message content'),
     },
   });
 
   const handleSubmit = async (values: FormValues, event: FormEvent | undefined) => {
     if (event) event.preventDefault();
-    console.log('Sending....');
+    setStatus('sending');
     const formData = new FormData();
 
     for (const key in values) {
@@ -47,18 +54,23 @@ export default function Contact() {
     }
     formData.append('access_key', 'f02bcad7-044b-4991-9d03-5fa239588cd5');
 
-    const response = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      body: formData,
-    });
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await response.json();
 
-    const data = await response.json();
-
-    if (data.success) {
-      console.log('Form Submitted Successfully');
-      form.setValues(form.getInitialValues());
-    } else {
-      console.log('Error', data);
+      if (data.success) {
+        form.reset();
+        setStatus('sent');
+      } else {
+        console.error('Error', data);
+        setStatus('error');
+      }
+    } catch (error) {
+      console.error('Error', error);
+      setStatus('error');
     }
   };
 
@@ -119,8 +131,21 @@ export default function Contact() {
           />
 
           <Group justify="flex-end" mt="sm">
-            <Button type="submit">Submit</Button>
+            <Button type="submit" loading={status === 'sending'}>
+              Submit
+            </Button>
           </Group>
+
+          {status === 'sent' && (
+            <Alert color="green" mt="sm" withCloseButton onClose={() => setStatus('idle')}>
+              Email sent, you will receive a reply soon.
+            </Alert>
+          )}
+          {status === 'error' && (
+            <Alert color="red" mt="sm" withCloseButton onClose={() => setStatus('idle')}>
+              Something went wrong sending your message. Please try again.
+            </Alert>
+          )}
 
           <Checkbox name="botcheck" hidden={true} style={{ display: 'none' }} />
         </form>
