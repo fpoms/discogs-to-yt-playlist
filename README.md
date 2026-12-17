@@ -34,6 +34,7 @@ npm run dev       # start the dev server with hot reload at http://localhost:517
 | `npm run test:watch` | Run tests in watch mode                               |
 | `npm run lint`       | Run ESLint                                            |
 | `npm run prettier`   | Check formatting of `.ts`/`.tsx` files with Prettier  |
+| `npm run deploy`     | Test, build, and upload the site to the Droplet       |
 
 ## How it works
 
@@ -44,7 +45,16 @@ npm run dev       # start the dev server with hot reload at http://localhost:517
 
 ## Deployment
 
-`npm run build` writes a static site to `dist/`, which can be served by any static host. Because the app uses client-side routing (`BrowserRouter`), the host must send `index.html` for unknown paths so that direct links to `/about` and `/contact` work.
+The site is served by nginx on a DigitalOcean Droplet (`164.92.70.71`) from `/var/www/faited.systems`. To deploy:
+
+```sh
+npm run deploy            # test, build, back up the live site, and upload dist/
+DRY_RUN=1 npm run deploy  # show what would change without uploading
+```
+
+[scripts/deploy.sh](scripts/deploy.sh) needs SSH access as `root` on the Droplet. Before uploading, it copies the live site to `/var/www/faited.systems.bak-<timestamp>` on the server and keeps the 5 newest copies. After uploading, it checks that the main pages return 200. If a check fails, it prints the command to roll back. Set `DEPLOY_HOST`, `DEPLOY_PATH`, or `SITE_URL` to deploy somewhere else.
+
+Because the app uses client-side routing, nginx is configured with `try_files $uri $uri/ /index.html` so that direct links to `/about` and `/contact` work.
 
 ## License
 
